@@ -39,7 +39,12 @@ class Parameters(object):
                         )
 
                     self.objects[ob] = obj_data
-
+                    
+                #check configuration of each object
+                for ob, obj_data in self.objects.items():
+                    self._validate_object_conf(ob, obj_data)
+                
+                for ob, obj_data in self.objects.items():
                     self._define_roles_resources(obj_data['resource'])
                     self.all_activities += list(obj_data["resource_table"].keys())
 
@@ -62,3 +67,127 @@ class Parameters(object):
         elif type == 'duration_simulation':
             value = data['duration_simulation']*86400 if type in data else 31536000
         return value
+    
+    def _validate_object_conf(self, obj_name, obj_data):
+        """Validate parameters contained in one object and their relations."""
+        
+        self._validate_resources(obj_name, obj_data)
+
+        self._validate_distributions_multiple(obj_name, obj_data)
+        
+        self._validate_transitions(obj_name,obj_data)
+
+        self._validate_relationships(obj_name,obj_data)
+        
+        self._validate_task_generator(obj_name,obj_data)
+            
+    def _validate_distributions_multiple(self, obj_name, obj_data):
+        self._validate_distribution_params(obj_data.get("interTriggerTimer"),f"{obj_name}.interTriggerTimer")
+
+        for act, dist in obj_data.get("processing_time", {}).items():
+            self._validate_distribution_params(dist,f"{obj_name}.processing_time.{act}")
+
+        task_generator = obj_data.get("task_generator")
+
+        if isinstance(task_generator, dict):
+            for act, dist in task_generator.items():
+                self._validate_distribution_params(dist,f"{obj_name}.task_generator.{act}")
+            
+    def _validate_distribution_params(self, distribution, name):
+        """Validate a distribution with 'low' and 'high' parameters."""
+        if not distribution:
+            return
+
+        parameters = distribution.get("parameters", {})
+        
+        low = parameters.get("low")
+        high = parameters.get("high")
+
+        # Only check when both values are present
+        if low is not None and high is not None and low > high:
+            raise ValueError(
+                f"Invalid distribution for {name}: "
+                f"'low' ({low}) cannot be greater than 'high' ({high})."
+            )
+            
+    def _validate_resources(self, obj_name, obj_data):
+        resources = obj_data.get("resource", {})
+
+        for role, data in resources.items():
+            calendar = data.get("calendar", {})
+            hour_min = calendar.get("hour_min")
+            hour_max = calendar.get("hour_max")
+
+            if hour_min > hour_max:
+                raise ValueError(f"{obj_name}.{role}: "f"hour_min cannot be greater than hour_max")
+
+        for activity, role in obj_data.get("resource_table", {}).items():
+            if role not in resources:
+                raise ValueError(f"{obj_name}.{activity}: "f"resource role '{role}' does not exist")
+            
+    def _validate_transitions(self, obj_name, obj_data):
+
+        current_transitions = set(obj_data.get("processing_time", {}).keys())
+
+        # object_constraints
+        for activity, constraint in obj_data.get("object_constraints", {}).items():
+
+            if activity not in current_transitions:
+                raise ValueError(f"{obj_name}: "f"constraint activity '{activity}' "f"does not exist")
+
+            target_obj = constraint["obj"]
+
+            if target_obj not in self.objects:
+                raise ValueError(f"{obj_name}.{activity}: "f"referenced object '{target_obj}' does not exist")
+            
+            target_transitions = set(self.objects[target_obj].get("processing_time", {}).keys())
+            
+            for trans in constraint["trans"]:
+                target_transitions = set(
+                    self.objects[target_obj]
+                    .get("processing_time", {})
+                    .keys()
+                )
+
+                if trans not in target_transitions:
+                    raise ValueError(f"{obj_name}.{activity}: "f"transition '{trans}' "f"does not exist in {target_obj}")
+                
+    def _validate_relationships(self, obj_name, obj_data):
+        transitions = set(
+            obj_data.get("processing_time", {}).keys()
+        )
+
+        for activity in obj_data.get("create_relationship", {}):
+
+            if activity not in transitions:
+                raise ValueError(f"{obj_name}: "f"create_relationship activity "f"'{activity}' does not exist")
+
+        for activity in obj_data.get("destroy_relationship", {}):
+            if activity not in transitions:
+                raise ValueError(f"{obj_name}: "f"destroy_relationship activity " f"'{activity}' does not exist")
+    
+    def _validate_task_generator(self, obj_name, obj_data):
+        task_generator = obj_data.get("task_generator", {})
+
+        # If empty, nothing to validate
+        if not task_generator:
+            return
+
+        # If it is not a dictionary, ignore it (or raise an error if you prefer)
+        if not isinstance(task_generator, dict):
+            return
+
+        transitions = set(obj_data.get("processing_time", {}).keys())
+
+        for activity, generator in task_generator.items():
+            # Check that the transition exists
+            if activity not in transitions:
+                raise ValueError(
+                    f"{obj_name}.task_generator: "
+                    f"transition '{activity}' does not exist."
+                )
+            # Check that the generated object exists
+            generated_obj = generator.get("obj")
+
+            if generated_obj not in self.objects:
+                raise ValueError(f"{obj_name}.{activity}: "f"generated object '{generated_obj}' does not exist.")
