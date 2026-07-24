@@ -183,3 +183,13 @@ Here additional example are provided to simplify the specification of the parame
     }
     ```
     The `"object_constraints"` refers to the *Load* transition that has to be executed on *item* objects that has to be packed. The parameters represent the minimun number of items to be loaded onto the truck (10) and the capacity of the truck (20). 
+
+
+#### Documentation License
+
+Copyright © 2026 Denise Cosolo, Francesca Meneghello, Massimiliano Ronzani
+
+Except where otherwise noted, this documentation is licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+https://creativecommons.org/licenses/by/4.0/
