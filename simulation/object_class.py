@@ -218,6 +218,14 @@ class Object(object):
 
                 elif isinstance(cardinality, int):
                     proceed = len(matched) >= cardinality
+                    
+                elif cardinality == "CUSTOM":
+                    proceed, matched = self._custom.custom_cardinality_sync(
+                        process=self._process, 
+                        current_object_id = self._id,
+                        related_objects=id_target_object,
+                        matched_objects=matched
+                    )
 
             if proceed:
                 self._process.board.remove_message(picked_messages)

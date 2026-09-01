@@ -65,7 +65,11 @@ def _find_objects(process, object_id):
             return objects[object_id]
     return None
 
+def custom_cardinality_sync(process, current_object_id, related_objects, matched_objects):
+    return True, matched_objects
 
+
+    
 def custom_cardinality_rule(process: SimulationProcess, current_object_id: str, available_objects: list):
     """
         Custom function that defines the shipment characteristics. Since items are liked to orders, they inherity the attribute city. 
