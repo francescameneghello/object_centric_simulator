@@ -68,7 +68,7 @@ def run_simulation(path_parameter: str, name: str, type_log, n_simulation=1):
 
 def main(path_parameter: str, name: str, type_log='ocel'):
     print(path_parameter, name, type_log)
-    run_simulation(path_parameter, name, type_log, n_simulation=1)
+    run_simulation(path_parameter, name, type_log, n_simulation=2)
     #n_simulation PARAM TO CHANGE to run multiple simulations
 
 
