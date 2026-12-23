@@ -27,13 +27,12 @@
     <bpmn:sequenceFlow id="Flow_1277se0" sourceRef="Activity_15pe1ez" targetRef="Activity_17e2v1d" />
     <bpmn:task id="Activity_07llv1o" name="Delivered">
       <bpmn:incoming>Flow_0wimaix</bpmn:incoming>
-      <bpmn:outgoing>Flow_03t26jf</bpmn:outgoing>
+      <bpmn:outgoing>Flow_18ego41</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="Flow_0wimaix" sourceRef="Activity_17e2v1d" targetRef="Activity_07llv1o" />
     <bpmn:endEvent id="Event_1cqc54i">
-      <bpmn:incoming>Flow_03t26jf</bpmn:incoming>
+      <bpmn:incoming>Flow_0m46ljk</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="Flow_03t26jf" sourceRef="Activity_07llv1o" targetRef="Event_1cqc54i" />
     <bpmn:task id="Activity_0jh2jzo" name="Select">
       <bpmn:incoming>Flow_07znz3k</bpmn:incoming>
       <bpmn:outgoing>Flow_0guzu2n</bpmn:outgoing>
@@ -43,6 +42,12 @@
       <bpmn:outgoing>Flow_07znz3k</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:sequenceFlow id="Flow_07znz3k" sourceRef="Event_12rkn02" targetRef="Activity_0jh2jzo" />
+    <bpmn:task id="Activity_0yttwmc" name="Release">
+      <bpmn:incoming>Flow_18ego41</bpmn:incoming>
+      <bpmn:outgoing>Flow_0m46ljk</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Flow_18ego41" sourceRef="Activity_07llv1o" targetRef="Activity_0yttwmc" />
+    <bpmn:sequenceFlow id="Flow_0m46ljk" sourceRef="Activity_0yttwmc" targetRef="Event_1cqc54i" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1ytantw">
@@ -69,7 +74,7 @@
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_1cqc54i_di" bpmnElement="Event_1cqc54i">
-        <dc:Bounds x="862" y="242" width="36" height="36" />
+        <dc:Bounds x="1002" y="242" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0jh2jzo_di" bpmnElement="Activity_0jh2jzo">
         <dc:Bounds x="220" y="180" width="100" height="80" />
@@ -77,6 +82,9 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_12rkn02_di" bpmnElement="Event_12rkn02">
         <dc:Bounds x="152" y="202" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0yttwmc_di" bpmnElement="Activity_0yttwmc">
+        <dc:Bounds x="860" y="220" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1vuvsfg_di" bpmnElement="Flow_1vuvsfg">
         <di:waypoint x="380" y="195" />
@@ -100,10 +108,6 @@
         <di:waypoint x="680" y="260" />
         <di:waypoint x="720" y="260" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_03t26jf_di" bpmnElement="Flow_03t26jf">
-        <di:waypoint x="820" y="260" />
-        <di:waypoint x="862" y="260" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0guzu2n_di" bpmnElement="Flow_0guzu2n">
         <di:waypoint x="320" y="220" />
         <di:waypoint x="355" y="220" />
@@ -111,6 +115,14 @@
       <bpmndi:BPMNEdge id="Flow_07znz3k_di" bpmnElement="Flow_07znz3k">
         <di:waypoint x="188" y="220" />
         <di:waypoint x="220" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18ego41_di" bpmnElement="Flow_18ego41">
+        <di:waypoint x="820" y="260" />
+        <di:waypoint x="860" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0m46ljk_di" bpmnElement="Flow_0m46ljk">
+        <di:waypoint x="960" y="260" />
+        <di:waypoint x="1002" y="260" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

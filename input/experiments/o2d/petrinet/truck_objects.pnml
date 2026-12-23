@@ -10,11 +10,6 @@
           <text>place_1</text>
         </name>
       </place>
-      <place id="sink">
-        <name>
-          <text>sink</text>
-        </name>
-      </place>
       <place id="place_2">
         <name>
           <text>place_2</text>
@@ -33,25 +28,19 @@
           <text>1</text>
         </initialMarking>
       </place>
-      <transition id="Ship">
+      <place id="sink">
         <name>
-          <text>Ship</text>
+          <text>sink</text>
         </name>
-      </transition>
-      <transition id="tau_1">
+      </place>
+      <place id="place_4">
         <name>
-          <text>tau_1</text>
+          <text>place_4</text>
         </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5c686b75-2e3f-4664-93b5-d2993e64e56c" />
-      </transition>
+      </place>
       <transition id="Load">
         <name>
           <text>Load</text>
-        </name>
-      </transition>
-      <transition id="Prepare">
-        <name>
-          <text>Prepare</text>
         </name>
       </transition>
       <transition id="Go Back">
@@ -59,16 +48,39 @@
           <text>Go Back</text>
         </name>
       </transition>
-      <arc id="137185261333536" source="place_2" target="Load" />
-      <arc id="137185261327104" source="Prepare" target="place_2" />
-      <arc id="137185261338240" source="Go Back" target="place_2" />
-      <arc id="137185261324944" source="place_1" target="Go Back" />
-      <arc id="137185261336848" source="Ship" target="place_1" />
-      <arc id="137185261324848" source="source" target="Prepare" />
-      <arc id="137185261338048" source="Load" target="place_3" />
-      <arc id="137185261330128" source="place_1" target="tau_1" />
-      <arc id="137185261428576" source="place_3" target="Ship" />
-      <arc id="137185261336608" source="tau_1" target="sink" />
+      <transition id="tau_1">
+        <name>
+          <text>tau_1</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9062cf40-5e3b-4316-94c5-5f2b45427b8e" />
+      </transition>
+      <transition id="Ship">
+        <name>
+          <text>Ship</text>
+        </name>
+      </transition>
+      <transition id="Unload">
+        <name>
+          <text>Unload</text>
+        </name>
+      </transition>
+      <transition id="Prepare">
+        <name>
+          <text>Prepare</text>
+        </name>
+      </transition>
+      <arc id="136956858788608" source="place_1" target="Ship" />
+      <arc id="136956861011456" source="place_3" target="tau_1" />
+      <arc id="136956861011072" source="Ship" target="place_4" />
+      <arc id="136956861010064" source="tau_1" target="sink" />
+      <arc id="136956861006992" source="Load" target="place_1" />
+      <arc id="136956861007904" source="Unload" target="place_3" />
+      <arc id="136956861013568" source="Prepare" target="place_2" />
+      <arc id="136956861010880" source="place_3" target="Go Back" />
+      <arc id="136956861011024" source="source" target="Prepare" />
+      <arc id="136956858787168" source="place_4" target="Unload" />
+      <arc id="136956861007328" source="place_2" target="Load" />
+      <arc id="136956861013616" source="Go Back" target="place_2" />
     </page>
     <finalmarkings>
       <marking>

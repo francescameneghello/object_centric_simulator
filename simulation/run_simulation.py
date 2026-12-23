@@ -28,7 +28,7 @@ def setup(env: simpy.Environment, params, i, name, f, experiments_root, type_log
 
     ### launch all the independent object
     for obj in params.objects:
-        if not params.objects[obj]["generator_by"]:
+        if not params.objects[obj]["generated_by"]:
             n_objects = params.objects[obj]["n_objects"]
             pnml_path = params.objects[obj]["path_petrinet"]      
             if not os.path.isabs(pnml_path):
@@ -68,7 +68,7 @@ def run_simulation(path_parameter: str, name: str, type_log, n_simulation=1):
 
 def main(path_parameter: str, name: str, type_log='ocel'):
     print(path_parameter, name, type_log)
-    run_simulation(path_parameter, name, type_log, n_simulation=2)
+    run_simulation(path_parameter, name, type_log, n_simulation=1)
     #n_simulation PARAM TO CHANGE to run multiple simulations
 
 

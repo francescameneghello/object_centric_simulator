@@ -43,7 +43,9 @@ def object_function_attribute(object_type: str):
     if object_type == 'item':
         return {"Price": random.randint(50, 1000)}
     if object_type == 'order':
-        return {"City": random.choice(["Bolzano", "Milano", "Roma"])}
+        #return {"City": random.choice(["Bolzano", "Milano", "Roma"])}
+        return {"City": random.choice(["Bolzano", "Roma"])}
+
     else:
         return {}
 

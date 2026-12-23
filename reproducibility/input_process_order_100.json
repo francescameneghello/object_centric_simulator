@@ -59,12 +59,12 @@
                 "Go Back": "Role truck",
                 "Load": "Role truck"
             },
-            "generator_by": [],
+            "generated_by": [],
             "probability": {
                 "Go Back": 1.0,
                 "tau_1": 0.0
             },
-            "task_generator": {
+            "create_and_generate_channel": {
             },
             "generate": [],
             "object_constraints": {
@@ -184,8 +184,8 @@
                 "tau_2": 0.95,
                 "tau_1": 0.05
             },
-            "generator_by": [],
-            "task_generator": {
+            "generated_by": [],
+            "create_and_generate_channel": {
                 "Place Order": {"obj": "item", "name": "uniform", "parameters": {"low": 2, "high": 3} },
                 "Add Item": {"obj": "item", "name": "uniform", "parameters": {"low": 1, "high": 1} }
             },
@@ -271,8 +271,8 @@
                 "Pick Item": 0.9,
                 "Remove Item": 0.1
             },
-            "generator_by": ["order"],
-            "task_generator": [],
+            "generated_by": ["order"],
+            "create_and_generate_channel": [],
             "generate": [],
             "object_constraints": {
                 "Packing":  ["order", ["Payment Complete"], "All"],

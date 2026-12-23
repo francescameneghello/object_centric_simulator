@@ -105,26 +105,26 @@ Transition <em>Place Order</em> and <em>Add Item</em> spawn new Items.
 
 <pre><code class="language-python">
 "order": {
-    "generator_by": [],
-    "task_generator": {
+    "generated_by": [],
+    "create_and_generate_channel": {
         "Place Order": {"obj": "item","name": "uniform","parameters": {"low": 2, "high": 3}},
         "Add Item": {"obj": "item","name": "uniform","parameters": {"low": 1, "high": 1}}
     }
 },
 
 "item": {
-    "generator_by": ["order"]
+    "generated_by": ["order"]
 }
 </code></pre>
 
 <p>
-In this example the dictionary <code>generator_by</code> belonging to the <em>order</em> object is empty. 
-The <code>task_generator</code> refers to transitions responsible for generation of new object types, in this case the object type <em>order</em> instantiates new <em>items</em>.
+In this example the dictionary <code>generated_by</code> belonging to the <em>order</em> object is empty. 
+The <code>create_and_generate_channel</code> refers to transitions responsible for generation of new object types, in this case the object type <em>order</em> instantiates new <em>items</em>.
 The values of both <code>Place Order</code> and <code>Add Item</code>keys are dictionaries themselves: <code>obj</code> refers to the type of objects that will be spawned when the transition is executed;
 <code>name</code> is the probability distribution used to decide how many objects to generates, in this case <code>uniform</code>, with its own <code>parameters</code>. 
 </p>
 
-<p>On the other hand, in the <em>item</em> object specification of the input parameters, <code>generator_by": ["order"]</code>, specifies this create channel between items and order.</p>
+<p>On the other hand, in the <em>item</em> object specification of the input parameters, <code>generated_by": ["order"]</code>, specifies this create channel between items and order.</p>
 
 <h3>Case 2: Sync channel 1:ALL between <em>order</em> and <em>item</em></h3>
 
@@ -145,7 +145,7 @@ This is represented respectively by the <em>item</em> element, the transition <c
 
 <pre><code class="language-python">
 "item": {
-    "destroy_relationship": {
+    "remove_channel": {
         "Remove Item": "order"
     }
 }
@@ -153,7 +153,7 @@ This is represented respectively by the <em>item</em> element, the transition <c
 
 <p>
 This example also shows the case in which an item is removed from an order.  
-In the <em>Item</em> specification, the <code>destroy_relationship</code> field defines which relationships should be removed when a given action is executed.
+In the <em>Item</em> specification, the <code>remove_channel</code> field defines which relationships should be removed when a given action is executed.
 Executing <em>Remove Item</em> destroys the relationship between item and order.
 </p>
 
@@ -187,7 +187,7 @@ In particular, as soon as the payment of the <em>order</em> is confirmed, the <e
         "Load": {"obj": "item","trans": ["Packing"],"card": [10, 20]}
     },
     "create_relationship": {"Load": "item"},
-    "destroy_relationship": {"Ship": "item"}
+    "remove_channel": {"Ship": "item"}
 }
 </code></pre>
 <p>The <code>object_contrstraints</code> refers to the <code>Load</code> transition that has to be executed on <em>item</em> objects that has to be packed. 

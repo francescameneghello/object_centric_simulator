@@ -10,6 +10,11 @@
           <text>place_1</text>
         </name>
       </place>
+      <place id="sink">
+        <name>
+          <text>sink</text>
+        </name>
+      </place>
       <place id="place_2">
         <name>
           <text>place_2</text>
@@ -20,21 +25,6 @@
           <text>place_3</text>
         </name>
       </place>
-      <place id="place_4">
-        <name>
-          <text>place_4</text>
-        </name>
-      </place>
-      <place id="sink">
-        <name>
-          <text>sink</text>
-        </name>
-      </place>
-      <place id="place_5">
-        <name>
-          <text>place_5</text>
-        </name>
-      </place>
       <place id="source">
         <name>
           <text>source</text>
@@ -43,30 +33,62 @@
           <text>1</text>
         </initialMarking>
       </place>
+      <place id="place_4">
+        <name>
+          <text>place_4</text>
+        </name>
+      </place>
+      <place id="place_5">
+        <name>
+          <text>place_5</text>
+        </name>
+      </place>
       <place id="place_6">
         <name>
           <text>place_6</text>
         </name>
       </place>
-      <transition id="Pay CC">
+      <transition id="Place Order">
         <name>
-          <text>Pay CC</text>
+          <text>Place Order</text>
         </name>
       </transition>
-      <transition id="Check out">
+      <transition id="Payment Complete">
         <name>
-          <text>Check out</text>
+          <text>Payment Complete</text>
         </name>
       </transition>
       <transition id="tau_1">
         <name>
           <text>tau_1</text>
         </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f33cd16f-6a4b-439a-9364-7b8e08fc04e5" />
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d09ec422-19d0-47bd-a495-4ff68338a815" />
       </transition>
-      <transition id="Add Item">
+      <transition id="Pay BT">
         <name>
-          <text>Add Item</text>
+          <text>Pay BT</text>
+        </name>
+      </transition>
+      <transition id="Pay CC">
+        <name>
+          <text>Pay CC</text>
+        </name>
+      </transition>
+      <transition id="tau_2">
+        <name>
+          <text>tau_2</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c2f72d29-ec46-42b5-9d75-9fe1124e23f3" />
+      </transition>
+      <transition id="tau_3">
+        <name>
+          <text>tau_3</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="db12fb31-ddd3-479b-b966-7105d674b33d" />
+      </transition>
+      <transition id="Check out">
+        <name>
+          <text>Check out</text>
         </name>
       </transition>
       <transition id="Close Order">
@@ -74,61 +96,38 @@
           <text>Close Order</text>
         </name>
       </transition>
-      <transition id="Place Order">
+      <transition id="Add Item">
         <name>
-          <text>Place Order</text>
+          <text>Add Item</text>
         </name>
       </transition>
-      <transition id="tau_2">
+      <transition id="Update">
         <name>
-          <text>tau_2</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0845e648-fe4b-404a-a586-8737c9295a43" />
-      </transition>
-      <transition id="tau_3">
-        <name>
-          <text>tau_3</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4e24c573-27fe-4887-9c09-0f0d6f95a514" />
-      </transition>
-      <transition id="tau_4">
-        <name>
-          <text>tau_4</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1957cba8-ce9d-465d-bebe-8aba98298805" />
-      </transition>
-      <transition id="Payment Complete">
-        <name>
-          <text>Payment Complete</text>
+          <text>Update</text>
         </name>
       </transition>
-      <transition id="Pay BT">
-        <name>
-          <text>Pay BT</text>
-        </name>
-      </transition>
-      <arc id="137185263397392" source="tau_1" target="place_1" />
-      <arc id="137185263398928" source="place_1" target="Check out" />
-      <arc id="137185263398448" source="place_5" target="Pay BT" />
-      <arc id="137185263394896" source="tau_2" target="place_1" />
-      <arc id="137185263397488" source="Place Order" target="place_2" />
-      <arc id="137185263398544" source="place_4" target="Add Item" />
-      <arc id="137185263387312" source="place_2" target="tau_4" />
-      <arc id="137185263398064" source="Pay CC" target="place_6" />
-      <arc id="137185263387888" source="place_2" target="tau_2" />
-      <arc id="137185263398640" source="source" target="Place Order" />
-      <arc id="137185263398160" source="Pay BT" target="place_6" />
-      <arc id="137185263397872" source="Check out" target="place_5" />
-      <arc id="137185263397680" source="tau_4" target="place_4" />
-      <arc id="137185263396144" source="tau_3" target="place_4" />
-      <arc id="137185263398736" source="place_6" target="Payment Complete" />
-      <arc id="137185263397200" source="Payment Complete" target="sink" />
-      <arc id="137185263389040" source="place_3" target="tau_3" />
-      <arc id="137185263398256" source="Close Order" target="sink" />
-      <arc id="137185263139760" source="place_3" target="tau_1" />
-      <arc id="137185263399024" source="place_5" target="Pay CC" />
-      <arc id="137185263398832" source="place_5" target="Close Order" />
-      <arc id="137185263397296" source="Add Item" target="place_3" />
+      <arc id="136956860641296" source="tau_3" target="place_1" />
+      <arc id="136956860853808" source="Update" target="place_2" />
+      <arc id="136956860855344" source="place_6" target="Pay BT" />
+      <arc id="136956860854864" source="place_5" target="Payment Complete" />
+      <arc id="136956860855440" source="place_4" target="Add Item" />
+      <arc id="136956860854960" source="place_6" target="Pay CC" />
+      <arc id="136956860644560" source="place_1" target="tau_2" />
+      <arc id="136956860854480" source="Pay CC" target="place_5" />
+      <arc id="136956860855536" source="place_6" target="Close Order" />
+      <arc id="136956860855056" source="place_4" target="Update" />
+      <arc id="136956860853520" source="Add Item" target="place_2" />
+      <arc id="136956860854576" source="tau_1" target="place_3" />
+      <arc id="136956860854096" source="Place Order" target="place_3" />
+      <arc id="136956860855152" source="source" target="Place Order" />
+      <arc id="136956860641680" source="place_2" target="tau_1" />
+      <arc id="136956860853136" source="Close Order" target="sink" />
+      <arc id="136956860641200" source="place_3" target="tau_3" />
+      <arc id="136956860854192" source="tau_2" target="place_4" />
+      <arc id="136956860854288" source="Check out" target="place_6" />
+      <arc id="136956860853712" source="Pay BT" target="place_5" />
+      <arc id="136956860855248" source="place_1" target="Check out" />
+      <arc id="136956860853232" source="Payment Complete" target="sink" />
     </page>
     <finalmarkings>
       <marking>

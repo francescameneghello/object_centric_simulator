@@ -261,7 +261,7 @@ def build_object_template(pnml_path, specifications, experiment_root):
     obj_cfg = specifications.get(object_name, {})
     
     n_objects = obj_cfg.get("n_objects")
-    generator_by = obj_cfg.get("generator_by", [])
+    generated_by = obj_cfg.get("generated_by", [])
     
     ordered_ids, ordered_names = build_ordered_transitions(all_transitions, places, arcs)
 
@@ -281,11 +281,11 @@ def build_object_template(pnml_path, specifications, experiment_root):
     }
 
     obj_dict = {
-        **({"n_objects": n_objects} if not generator_by and n_objects is not None else {}),
+        **({"n_objects": n_objects} if not generated_by and n_objects is not None else {}),
         "path_petrinet": os.path.join("petrinet", os.path.basename(pnml_path)),
         "interTriggerTimer": (
             {}
-            if generator_by
+            if generated_by
             else {"type": "distribution", "name": "uniform", "parameters": {"low": 1, "high": 10}}
         ),
         "processing_time": {
@@ -308,12 +308,12 @@ def build_object_template(pnml_path, specifications, experiment_root):
             for name in ordered_visible_names
         },
         "probability": probability,
-        "generator_by": generator_by,
-        "generate": obj_cfg.get("generate", []),
-        "task_generator": obj_cfg.get("task_generator", {}),                 
-        "object_constraints": obj_cfg.get("object_constraints", {}),    
-        "create_relationship": obj_cfg.get("create_relationship", {}),     
-        "destroy_relationship": obj_cfg.get("destroy_relationship", {})
+        "generated_by": generated_by,
+        "create_and_generate_channel": obj_cfg.get("create_and_generate_channel") or {},
+        "create_channel": obj_cfg.get("create_channel", {}),
+        "sync_inst_channel": obj_cfg.get("sync_inst_channel", {}),
+        "sync_milestone_channel": obj_cfg.get("sync_milestone_channel", {}),     
+        "remove_channel": obj_cfg.get("remove_channel", {})
     }
 
     return {object_name: obj_dict}
